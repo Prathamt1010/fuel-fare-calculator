@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fuel Calculator App</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0a0a0a, #7a457a);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .app {
+      width: 350px;
+      height: 90vh;
+      background: rgba(236, 233, 233, 0.1);
+      backdrop-filter: blur(5px);
+      border-radius: 25px;
+      padding: 50px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: white;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 15px;
+    }
+
+    .header h2 {
+      font-weight: 600;
+    }
+
+    .input-group {
+      margin-bottom: 15px;
+    }
+
+    .input-group label {
+      font-size: 13px;
+      opacity: 0.8;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      border: none;
+      outline: none;
+      margin-top: 5px;
+      background: rgba(255,255,255,0.2);
+      color: white;
+      font-size: 14px;
+    }
+
+    .input-group input::placeholder {
+      color: rgba(255,255,255,0.6);
+    }
+
+    .results {
+      background: rgba(255,255,255,0.15);
+      border-radius: 15px;
+      padding: 15px;
+      margin-top: 10px;
+      display: none;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .result-item {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+
+    .fab {
+      position: absolute;
+      bottom: 100px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #ff7a18;
+      color: white;
+      border: none;
+      width: 65px;
+      height: 65px;
+      border-radius: 50%;
+      font-size: 22px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+      transition: 0.3s;
+    }
+
+    .fab:hover {
+      transform: translateX(-50%) scale(1.1);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+  </style>
+</head>
+<body>
+
+<div class="app">
+  
+  <div>
+    <div class="header">
+      <h2>Trip Cost Calculator</h2>
+    </div>
+
+    <div class="input-group">
+      <label>Distance (km)</label>
+      <input type="number" id="distance" placeholder="e.g. 250">
+    </div>
+
+    <div class="input-group">
+      <label>Mileage (km/l)</label>
+      <input type="number" id="mileage" placeholder="e.g. 15">
+    </div>
+
+    <div class="input-group">
+      <label>Fuel Price (₹/litre)</label>
+      <input type="number" id="fuelPrice" placeholder="e.g. 105">
+    </div>
+
+    <div class="input-group">
+      <label>Extra Costs [ FOOD/ACCOMMODATION /BAVERAGE ] (₹)</label>
+      <input type="number" id="extraCost" placeholder="optional">
+    </div>
+
+    <div class="results" id="results">
+      <div class="result-item">
+        <span>Fuel Needed</span>
+        <span id="fuelNeeded"></span>
+      </div>
+      <div class="result-item">
+        <span>Fuel Cost</span>
+        <span id="fuelCost"></span>
+      </div>
+      <div class="result-item">
+        <span>Total Cost OF Trip</span>
+        <span id="totalCost"></span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<button class="fab" onclick="calculate()">⚡</button>
+
+<script>
+  function calculate() {
+    let distance = parseFloat(document.getElementById("distance").value);
+    let mileage = parseFloat(document.getElementById("mileage").value);
+    let fuelPrice = parseFloat(document.getElementById("fuelPrice").value);
+    let extraCost = parseFloat(document.getElementById("extraCost").value) || 0;
+
+    if (!distance || !mileage || !fuelPrice) {
+      alert("Please fill all required fields");
+      return;
+    }
+
+    let fuelNeeded = distance / mileage;
+    let fuelCost = fuelNeeded * fuelPrice;
+    let totalCost = fuelCost + extraCost;
+
+    document.getElementById("fuelNeeded").innerText = fuelNeeded.toFixed(2) + " L";
+    document.getElementById("fuelCost").innerText = "₹" + fuelCost.toFixed(2);
+    document.getElementById("totalCost").innerText = "₹" + totalCost.toFixed(2);
+
+    document.getElementById("results").style.display = "block";
+  }
+</script>
+
+</body>
+</html>
